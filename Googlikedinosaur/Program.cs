@@ -30,7 +30,7 @@ class GameForm : Form
 
     public GameForm()
     {
-        Text = "Марсоход";
+        Text = "Mars Runner 2049";
         ClientSize = new Size(800, 360);
         BackColor = Color.FromArgb(40, 20, 45);
         DoubleBuffered = true;    
