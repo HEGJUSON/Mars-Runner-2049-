@@ -13,12 +13,12 @@ static class Program
     }
 }
 
-// Игра «Марсоход»: прыгай через кристаллы
+
 class GameForm : Form
 {
-    const int GroundY = 300;       // высота земли
-    const float Gravity = 0.9f;    // сила тяжести
-    const float JumpSpeed = -15f;  // сила прыжка
+    const int GroundY = 300;       
+    const float Gravity = 0.9f;    
+    const float JumpSpeed = -15f;  
 
     readonly System.Windows.Forms.Timer timer = new System.Windows.Forms.Timer { Interval = 16 };
     readonly Random random = new Random();
@@ -33,7 +33,7 @@ class GameForm : Form
         Text = "Марсоход";
         ClientSize = new Size(800, 360);
         BackColor = Color.FromArgb(40, 20, 45);
-        DoubleBuffered = true;     // чтобы картинка не мигала
+        DoubleBuffered = true;    
         FormBorderStyle = FormBorderStyle.FixedSingle;
         MaximizeBox = false;
         StartPosition = FormStartPosition.CenterScreen;
@@ -60,10 +60,10 @@ class GameForm : Form
         if (e.KeyCode != Keys.Space && e.KeyCode != Keys.Up) return;
 
         if (gameOver) Restart();
-        else if (y >= GroundY - 40) velocity = JumpSpeed; // прыжок только с земли
+        else if (y >= GroundY - 40) velocity = JumpSpeed; // прыжок ток с земли
     }
 
-    // Один кадр игры
+    
     void Step()
     {
         velocity += Gravity;
@@ -78,7 +78,7 @@ class GameForm : Form
             untilNext = random.Next(50, 100);
         }
 
-        // Хитбокс чуть меньше героя, чтобы игра не придиралась
+        // хитбокс
         var hero = new Rectangle(85, (int)y + 5, 40, 32);
 
         for (int i = crystals.Count - 1; i >= 0; i--)
@@ -99,8 +99,8 @@ class GameForm : Form
         }
 
         score++;
-        speed = Math.Min(16f, speed + 0.004f); // постепенно ускоряемся
-        Invalidate();                          // перерисовать окно
+        speed = Math.Min(16f, speed + 0.004f); 
+        Invalidate();                          
     }
 
     protected override void OnPaint(PaintEventArgs e)
@@ -108,10 +108,10 @@ class GameForm : Form
         base.OnPaint(e);
         var g = e.Graphics;
 
-        // Земля
+        
         g.FillRectangle(Brushes.Sienna, 0, GroundY, ClientSize.Width, 60);
 
-        // Марсоход: корпус, камера, колёса
+        
         int top = (int)y;
         g.FillRectangle(Brushes.Silver, 80, top + 14, 50, 16);
         g.FillRectangle(Brushes.Silver, 112, top + 2, 4, 14);
@@ -119,7 +119,7 @@ class GameForm : Form
         for (int i = 0; i < 3; i++)
             g.FillEllipse(Brushes.DimGray, 79 + i * 19, top + 27, 14, 14);
 
-        // Кристаллы
+        
         foreach (var c in crystals)
         {
             g.FillPolygon(Brushes.Turquoise, new[]
